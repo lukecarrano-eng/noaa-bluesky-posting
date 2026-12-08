@@ -45,10 +45,10 @@ These results are descriptive and preliminary. Counts of likes and reposts are a
 
 ## How to reproduce
 
-```
-pip install requests pandas matplotlib
-python collect_data.py
-python clean_data.py
-```
+1. Install the packages: `pip install requests pandas matplotlib`
+2. Open `collect_data.py` and change the email in `HEADERS` to your own.
+3. Collect the raw data: `python collect_data.py`. This saves raw JSON to `local_data/raw/`.
+4. Clean it: `python clean_data.py`. This writes the full table to `local_data/clean/posts_clean.csv` and a 20-row sample to `data/sample_posts_clean.csv`.
+5. Open `analysis.ipynb` in Jupyter and run all cells. It reads `local_data/clean/posts_clean.csv`, prints the tables, and saves the two figures to `figures/`.
 
-Edit the email in `HEADERS` in `collect_data.py` first. Collection saves raw JSON to `local_data/raw/`, and cleaning writes `local_data/clean/posts_clean.csv` and `data/sample_posts_clean.csv`. Your counts will differ from mine because the accounts keep posting.
+`local_data/` is not in the repo, so you have to run steps 3 and 4 first. Your counts will differ from mine because the accounts keep posting. My results use data collected on 2026-11-09.

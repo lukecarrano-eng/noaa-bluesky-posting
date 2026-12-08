@@ -1,6 +1,6 @@
 # Data Dictionary
 
-File: `data/sample_posts_clean.csv` (a 30-row sample of the full cleaned table `local_data/clean/posts_clean.csv`). One row is one original post by one of NOAA's accounts. Reposts and replies are not included.
+File: `data/sample_posts_clean.csv` (a 20-row sample of the full cleaned table `local_data/clean/posts_clean.csv`). One row is one original post by one of NOAA's accounts. Reposts and replies are not included.
 
 | Field | Type | Meaning |
 |---|---|---|

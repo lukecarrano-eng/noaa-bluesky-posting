@@ -10,11 +10,10 @@ NOAA runs several verified accounts on Bluesky under its own .gov domain: the Na
 
 **Source:** Bluesky's public API (`https://public.api.bsky.app/xrpc/`), using `getProfiles` and `getAuthorFeed`. It needs no account or key. The three accounts are `nws.noaa.gov`, `climate.noaa.gov` and `noaacomms.noaa.gov`. NOAA's main account is left out because its `noaa.gov` handle did not resolve when I collected (Bluesky's API returned an error for it). Each handle is a .gov domain and each account is verified by Bluesky, which is how I know they belong to NOAA.
 
-**When collected:** [2026-11-09, copy from `local_data/raw/collected_at.txt`]. The collection covers posts from 2026-01-01 up to that date.
+**When collected:** 2026-11-09 (UTC). The collection covers posts from 2026-01-01 up to that date.
+**How many records:** 836 posts in the cleaned data (nws.noaa.gov 780, noaacomms.noaa.gov 56, climate.noaa.gov 0). Before cleaning there were 954 items in the raw feeds.
 
-**How many records:** [836] posts in the cleaned data across the three accounts ([nws.noaa.gov 780, noaacomms.noaa.gov 56, climate.noaa.gov 0] per account, see the output of `clean_data.py`). Before cleaning there were [954] items in the raw feeds.
-
-**What is in the repo:** the collection and cleaning code (`collect_data.py` and `clean_data.py`), a 30-row sample of the cleaned data (`data/sample_posts_clean.csv`), and a data dictionary (`data_dictionary.md`).
+**What is in the repo:** the collection and cleaning code (`collect_data.py` and `clean_data.py`), a 30-row sample of the cleaned data (`data/sample_posts_clean.csv`), and a data dictionary (`data_dictionary.md`). 30-row to 20-row.
 
 **What is left out and why:**
 - `local_data/raw/` (the raw JSON from the API). It is large, it includes reposts of other people's posts which could be private people, and the API terms and the platform's data can change, so it is better to rerun the collection than to republish it.
@@ -25,11 +24,24 @@ NOAA runs several verified accounts on Bluesky under its own .gov domain: the Na
 
 ## Methods
 
-*To be filled in.*
+I collected original posts from the Bluesky public API for nws.noaa.gov and noaacomms.noaa.gov (climate.noaa.gov had no 2026 posts), keeping only posts from January 1, 2026 onward and excluding reposts. I converted post times to US Eastern time and counted posts per month, per weekday and per hour for each account. I also calculated the share of posts with an image or video, and the median likes and reposts per post. All steps are in analysis.ipynb, which runs top to bottom, and the figures are saved in the figures folder.
 
 ## Findings
 
-*To be filled in.*
+Between January 1 and November 8, 2026, noaacomms.noaa.gov posted 56 times and nws.noaa.gov posted 780 times. climate.noaa.gov had no posts in this period, so the comparison is between the accounts above.
+
+- **noaacomms.noaa.gov**: most posts on Thursdays, busiest hour 11:00 Eastern, 14% of posts have an image or video, median 2 reposts and 7 likes per post.
+- **nws.noaa.gov**: most posts on Fridays, busiest hour 10:00 Eastern, 96% of posts have an image or video, median 20 reposts and 82 likes per post.
+
+These results are descriptive and preliminary. Counts of likes and reposts are a snapshot from the collection date, and the data cannot show why one account posts differently from another.
+
+![Posts per month](figures/posts_per_month.png)
+
+*Figure 1. Number of posts per month for each NOAA account that posted in 2026.*
+
+![Posts by hour](figures/posts_by_hour.png)
+
+*Figure 2. Share of each account's posts made in each hour of the day, in US Eastern time.*
 
 ## How to reproduce
 

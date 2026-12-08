@@ -4,7 +4,7 @@
 
 ## Summary
 
-NOAA runs several verified accounts on Bluesky under its own .gov domain: the National Weather Service, NOAA Climate, and NOAA Communications. This project asks how these accounts differ in how often they post, which days and hours they post, and how much they rely on images and video, and whether those differences line up with how many reposts their posts get. I collect the public posts from the Bluesky API and compare the accounts.
+NNOAA runs several verified accounts on Bluesky under its own .gov domain. This project asks how two of them, the National Weather Service (nws.noaa.gov) and NOAA Communications (noaacomms.noaa.gov), differ in how often they post, which days and hours they post, and how much they rely on images and video, and how those differences relate to how many reposts their posts get. I collect the public posts from the Bluesky API and compare the accounts. I also collected NOAA Climate (climate.noaa.gov), but it had no posts in 2026, so it is not in the analysis.
 
 ## Data
 

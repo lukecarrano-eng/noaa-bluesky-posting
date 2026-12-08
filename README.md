@@ -34,11 +34,11 @@ Between January 1 and November 8, 2026, noaacomms.noaa.gov posted 56 times and n
 - **noaacomms.noaa.gov**: most posts on Thursdays, busiest hour 11:00 Eastern, 14% of posts have an image or video, median 2 reposts and 7 likes per post.
 - **nws.noaa.gov**: most posts on Fridays, busiest hour 10:00 Eastern, 96% of posts have an image or video, median 20 reposts and 82 likes per post.
 
-These results are descriptive and preliminary. Counts of likes and reposts are a snapshot from the collection date, and the data cannot show why one account posts differently from another.
+These results are descriptive and preliminary. The National Weather Service posts get more reposts at the median (20 compared with 2) and nearly all of them carry an image or video (96% compared with 14%), but the data cannot separate that from the size of each account's audience, so it does not show that images or video cause more reposts. Counts of likes and reposts are a snapshot from the collection date, and the data cannot show why one account posts differently from another.
 
 ![Posts per month](figures/posts_per_month.png)
 
-*Figure 1. Number of posts per month for each NOAA account that posted in 2026.*
+*Figure 1. Number of posts per month for each NOAA account, from December 31, 2025 (Eastern time) through November 8, 2026. The December 2025 bar is one National Weather Service post made on December 31 Eastern time, which is already January 1 in UTC. November is a partial month.*
 
 ![Posts by hour](figures/posts_by_hour.png)
 

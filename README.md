@@ -11,9 +11,10 @@ NOAA runs several verified accounts on Bluesky under its own .gov domain: the Na
 **Source:** Bluesky's public API (`https://public.api.bsky.app/xrpc/`), using `getProfiles` and `getAuthorFeed`. It needs no account or key. The three accounts are `nws.noaa.gov`, `climate.noaa.gov` and `noaacomms.noaa.gov`. NOAA's main account is left out because its `noaa.gov` handle did not resolve when I collected (Bluesky's API returned an error for it). Each handle is a .gov domain and each account is verified by Bluesky, which is how I know they belong to NOAA.
 
 **When collected:** 2026-11-09 (UTC). The collection covers posts from 2026-01-01 up to that date.
+
 **How many records:** 836 posts in the cleaned data (nws.noaa.gov 780, noaacomms.noaa.gov 56, climate.noaa.gov 0). Before cleaning there were 954 items in the raw feeds.
 
-**What is in the repo:** the collection and cleaning code (`collect_data.py` and `clean_data.py`), a 30-row sample of the cleaned data (`data/sample_posts_clean.csv`), and a data dictionary (`data_dictionary.md`). 30-row to 20-row.
+**What is in the repo:** the collection and cleaning code (`collect_data.py` and `clean_data.py`), a 20-row sample of the cleaned data (`data/sample_posts_clean.csv`), and a data dictionary (`data_dictionary.md`).
 
 **What is left out and why:**
 - `local_data/raw/` (the raw JSON from the API). It is large, it includes reposts of other people's posts which could be private people, and the API terms and the platform's data can change, so it is better to rerun the collection than to republish it.
@@ -42,6 +43,13 @@ These results are descriptive and preliminary. Counts of likes and reposts are a
 ![Posts by hour](figures/posts_by_hour.png)
 
 *Figure 2. Share of each account's posts made in each hour of the day, in US Eastern time.*
+
+## Ethics
+
+- **Terms and access:** I collected data from Bluesky's public API (public.api.bsky.app) using its documented read-only endpoints. I did not scrape the bsky.app website, so the website's robots.txt rules were not involved. No login or key was used.
+- **Polite requests:** every request sends a User-Agent with the project name and my university email, and the script waits 1 second between requests.
+- **Personal information:** I only collected posts from three public accounts that represent a federal agency (nws.noaa.gov, climate.noaa.gov and noaacomms.noaa.gov). Reposts and replies were filtered out so that no private person's posts are in the data. The data has no private individuals' handles or posts.
+- **What I kept out of the repo:** the raw API responses (large, and they contain the filtered reposts) and the full cleaned table. The repo has a 20-row sample of public agency posts.
 
 ## How to reproduce
 
